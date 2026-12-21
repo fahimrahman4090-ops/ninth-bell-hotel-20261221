@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ninth Bell Hotel — an escape in nine rooms</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#f2e8cf;
+ background:radial-gradient(1200px 700px at 50% -10%,#26305c 0%,#11162e 45%,#05060d 100%);min-height:100vh}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
+ padding:10px 18px;background:rgba(8,10,22,.82);border-bottom:2px solid #c9a227;position:sticky;top:0;z-index:5}
+.logo{font-size:21px;letter-spacing:.06em;color:#ffd76a}
+.logo small{display:block;font-size:11px;color:#b9c2e8;letter-spacing:.22em}
+#hud{display:flex;flex-wrap:wrap;gap:6px}
+.pill{background:#1a2145;border:1px solid #c9a22766;border-radius:999px;padding:5px 11px;font-size:13px}
+.pill b{color:#ffd76a}.pill.warn{border-color:#ff6b6b;color:#ffb3b3}
+main{max-width:1280px;margin:0 auto;padding:14px}
+.titlewrap{position:relative}
+.titlewrap canvas{width:100%;height:auto;display:block;border-radius:16px;border:2px solid #c9a22788;
+ box-shadow:0 24px 70px rgba(0,0,0,.65)}
+.titlecard{margin:-120px auto 0;position:relative;max-width:920px;text-align:center;
+ background:linear-gradient(180deg,rgba(16,20,44,.94),rgba(8,10,24,.97));
+ border:2px solid #c9a227;border-radius:18px;padding:26px 34px 22px;box-shadow:0 24px 60px rgba(0,0,0,.7)}
+.kicker{letter-spacing:.3em;font-size:11px;color:#c9a227}
+h1{font-size:52px;margin:8px 0 6px;color:#ffe9a8;text-shadow:0 3px 24px rgba(255,190,60,.35)}
+h2{margin:4px 0;color:#ffe9a8}h3{color:#ffd76a;margin:14px 0 8px}
+.tag{font-size:17px;line-height:1.55;color:#e8e2cf;max-width:760px;margin:8px auto}
+.counts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}
+.counts span{background:#1a2145;border:1px solid #c9a227;border-radius:12px;padding:8px 16px;font-size:15px}
+.counts b{color:#ffd76a;font-size:20px}
+.diffrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
+.btn{font-family:inherit;font-size:15px;cursor:pointer;color:#f2e8cf;background:#232c52;
+ border:1.5px solid #8fb0ff88;border-radius:12px;padding:11px 18px;transition:.15s}
+.btn:hover:not(:disabled){background:#2f3a6e;transform:translateY(-1px)}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn.gold{background:linear-gradient(180deg,#e8b64c,#a87c1a);color:#241a08;font-weight:bold;border-color:#ffd76a}
+.how{font-size:13.5px;color:#b9c2e8;line-height:1.6}
+.stats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+.stats span{background:#1a2145;border-radius:10px;padding:8px 14px}.stats b{color:#ffd76a}
+.roomwrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:14px;align-items:start}
+@media(max-width:900px){.roomwrap{grid-template-columns:1fr}h1{font-size:36px}}
+.scenebox{position:relative}
+.scenebox canvas{width:100%;height:auto;display:block;border-radius:16px;border:2px solid #c9a22788;
+ box-shadow:0 20px 55px rgba(0,0,0,.6);cursor:pointer}
+.roomhead{display:flex;justify-content:space-between;gap:14px;margin-top:10px;
+ background:rgba(12,15,34,.9);border:1px solid #c9a22766;border-radius:14px;padding:12px 16px}
+.roomhead .sub{color:#cdd6f5;font-style:italic;font-size:14px;line-height:1.45}
+.warden{max-width:340px;font-size:13.5px;color:#ffe9a8}
+.warden span{display:block;color:#e8e2cf;font-style:italic;margin-top:3px;line-height:1.45}
+.side{background:rgba(12,15,34,.92);border:1.5px solid #c9a22766;border-radius:16px;padding:14px 16px}
+.msg{background:#1f2a1a;border:1px solid #7fb06988;border-radius:12px;padding:10px 12px;
+ font-size:14.5px;line-height:1.5;min-height:44px}
+.puz{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;
+ font-family:inherit;font-size:15px;color:#f2e8cf;background:#1a2145;border:1.5px solid #8fb0ff55;
+ border-radius:12px;padding:11px 13px;margin:6px 0;cursor:pointer}
+.puz:hover{background:#26305c}.puz.done{border-color:#7be495;color:#b9f2c9}
+.puz small{color:#b9c2e8}
+.inv{margin:12px 0}.invlabel{display:block;color:#ffd76a;margin-bottom:6px;font-size:14px}
+.item{display:inline-block;margin:3px;padding:7px 11px;border-radius:999px;background:#2a2140;
+ border:1.5px solid #c39bdb88;color:#f2e8cf;font-family:inherit;font-size:13px;cursor:pointer}
+.item.sel{background:#c9a227;color:#241a08;font-weight:bold}
+.item.empty{opacity:.3;cursor:default}
+.navrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.navrow .btn{flex:1;padding:10px 8px;font-size:14px}
+.panel{background:#0d1128;border:1px solid #8fb0ff55;border-radius:14px;padding:12px 14px;margin-top:10px;
+ max-height:430px;overflow:auto}
+.panel p{margin:6px 0;font-size:14px;line-height:1.5}
+.mapgrid,.upgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.maproom,.up{font-family:inherit;text-align:left;color:#f2e8cf;background:#1a2145;
+ border:1.5px solid #8fb0ff55;border-radius:12px;padding:10px;cursor:pointer;font-size:13.5px}
+.maproom small,.up small{display:block;color:#b9c2e8;margin-top:3px;line-height:1.4}
+.maproom.here{border-color:#ffd76a;background:#2c2a18}
+.maproom.locked{opacity:.45;cursor:not-allowed}
+.up.owned{border-color:#7be495;color:#b9f2c9}
+.up:disabled{opacity:.55;cursor:not-allowed}
+.overlay{position:fixed;inset:0;background:rgba(3,4,10,.55);display:flex;align-items:center;
+ justify-content:center;z-index:20;padding:16px}
+.pzcard{max-width:620px;width:100%;background:linear-gradient(180deg,#1a2145,#0c0f26);
+ border:2px solid #c9a227;border-radius:20px;padding:26px 30px;box-shadow:0 30px 80px rgba(0,0,0,.8);
+ text-align:center;max-height:92vh;overflow:auto}
+.pzcard p{line-height:1.55}
+.wardenline{font-style:italic;color:#ffe9a8}
+.pzcard input{font-family:inherit;font-size:26px;letter-spacing:.35em;text-align:center;width:220px;
+ padding:10px;border-radius:12px;border:2px solid #c9a227;background:#070a1c;color:#ffd76a}
+.pzcard input[type=range]{width:100%;accent-color:#c9a227}
+.keypad{display:grid;grid-template-columns:repeat(3,64px);gap:8px;justify-content:center;margin:14px 0}
+.keypad button,.bellbtn{font-family:inherit;font-size:19px;padding:12px;border-radius:12px;cursor:pointer;
+ background:#232c52;color:#ffe9a8;border:1.5px solid #c9a22788}
+.keypad button:hover,.bellbtn:hover{background:#33417c}
+.seqrow{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:14px 0}
+.bellbtn small{display:block;font-size:12px;color:#b9c2e8}
+.wire{font-family:inherit;font-size:15px;padding:12px 18px;border-radius:999px;cursor:pointer;
+ border:2px solid #fff3;color:#fff;font-weight:bold}
+.wire.red{background:#8a2e2e}.wire.gold{background:#a87c1a}.wire.teal{background:#1f6b62}.wire.violet{background:#5b2e7a}
+.dialrow{display:flex;gap:22px;justify-content:center;margin:16px 0}
+.dial{display:flex;flex-direction:column;align-items:center;gap:6px}
+.dial b{font-size:44px;color:#ffd76a;background:#070a1c;border:2px solid #c9a227;border-radius:14px;
+ width:72px;padding:8px 0}
+.dial button{font-size:17px;background:#232c52;color:#ffe9a8;border:1.5px solid #c9a22788;
+ border-radius:9px;padding:5px 18px;cursor:pointer}
+.pzstate{color:#8fb0ff;font-size:16px;min-height:24px}
+.cipher{font-size:30px;letter-spacing:.4em;color:#ffd76a}
+.clue{font-size:13.5px;color:#b9c2e8;font-style:italic;border-top:1px solid #ffffff22;padding-top:10px}
+footer{text-align:center;color:#7783b5;font-size:12.5px;padding:16px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">🔔 The Ninth Bell Hotel<small>NINE ROOMS · ONE CHECKOUT</small></div>
+ <div id="hud"></div>
+</header>
+<main id="app"></main>
+<footer>Solve each room's core puzzles to unlock the next · every clue lives in your journal (J) · progress saves automatically</footer>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

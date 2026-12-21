@@ -21,7 +21,8 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const ENTRY_TITLE = 'The Ninth Bell Hotel';
 const ENTRY_TAGLINE = 'nine rooms, nine wardens, twenty-seven locks, one bell before morning';
-console.log(`Handing in ${ENTRY_TITLE}: ${ENTRY_TAGLINE}.`);
+const HOTEL_MOTTO = 'ring the ninth bell and the lobby lets you leave';
+console.log(`Handing in ${ENTRY_TITLE}: ${ENTRY_TAGLINE} — ${HOTEL_MOTTO}.`);
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 

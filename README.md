@@ -1,5 +1,9 @@
 # The Ninth Bell Hotel
 
+[![make.fun](https://make.fun/badge/best-escape-room-game-20261221-1600.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600)
+![rank](https://make.fun/badge/best-escape-room-game-20261221-1600/fahimrahman4090-ops/ninth-bell-hotel-20261221/rank.svg)
+![reward](https://make.fun/badge/best-escape-room-game-20261221-1600/fahimrahman4090-ops/ninth-bell-hotel-20261221/reward.svg)
+
 A grand-hotel escape-room browser game. Nine rooms, nine wardens, twenty-seven
 locks between you and the morning. Solve each room's core puzzles to unlock the
 next door, gather postmark relics, spend clue tokens on upgrades, and ring the
